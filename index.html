@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DSA Visualizer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            DSA<span>Visualizer</span>
+        </div>
+
+        <div class="nav-right">
+            <span>Learn • Animate • Understand</span>
+            <button id="themeButton">☀️</button>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="tag">
+                JAVA • DSA • ALGORITHMS
+            </div>
+
+            <h1>
+                Understand DSA<br>
+                <span>Visually.</span>
+            </h1>
+
+            <p>
+                Explore sorting, searching and data structures through
+                interactive animations. Select an algorithm, enter your
+                values and watch every step happen.
+            </p>
+
+        </section>
+
+
+        <!-- ALGORITHM VISUALIZER -->
+
+        <section class="main-grid">
+
+            <div class="card visualizer-card">
+
+                <div class="card-title">
+                    <div>
+                        <h2>⚡ Algorithm Visualizer</h2>
+                        <p>Choose an algorithm and press Visualize.</p>
+                    </div>
+                </div>
+
+
+                <div class="controls">
+
+                    <select id="algorithmSelect">
+
+                        <option value="bubble">
+                            Bubble Sort
+                        </option>
+
+                        <option value="selection">
+                            Selection Sort
+                        </option>
+
+                        <option value="insertion">
+                            Insertion Sort
+                        </option>
+
+                        <option value="merge">
+                            Merge Sort
+                        </option>
+
+                        <option value="quick">
+                            Quick Sort
+                        </option>
+
+                        <option value="binary">
+                            Binary Search
+                        </option>
+
+                    </select>
+
+
+                    <input
+                        type="text"
+                        id="arrayInput"
+                        value="5, 2, 8, 1, 3"
+                        placeholder="Example: 5,2,8,1,3"
+                    >
+
+
+                    <button
+                        class="primary-button"
+                        id="visualizeButton"
+                    >
+                        ▶ Visualize
+                    </button>
+
+
+                    <button
+                        id="resetButton"
+                    >
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+
+                <!-- BARS -->
+
+                <div
+                    class="visual-area"
+                    id="visualArea"
+                ></div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="statistics">
+
+                    <div class="stat">
+                        <span>Step</span>
+                        <strong id="stepCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Comparisons</span>
+                        <strong id="comparisonCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Swaps</span>
+                        <strong id="swapCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Status</span>
+                        <strong id="statusText">
+                            Ready
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="side-column">
+
+                <div class="card">
+
+                    <h2>📌 Algorithm Info</h2>
+
+                    <div class="complexity">
+
+                        <div>
+                            <strong id="timeComplexity">
+                                O(n²)
+                            </strong>
+
+                            <span>
+                                Time Complexity
+                            </span>
+                        </div>
+
+                        <div>
+                            <strong id="spaceComplexity">
+                                O(1)
+                            </strong>
+
+                            <span>
+                                Space Complexity
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <p
+                        class="description"
+                        id="algorithmDescription"
+                    >
+                        Bubble Sort repeatedly compares adjacent
+                        values and swaps them when they are in the
+                        wrong order.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h2>💡 How it works</h2>
+
+                    <p class="description">
+
+                        1. Enter your numbers.<br><br>
+
+                        2. Select an algorithm.<br><br>
+
+                        3. Click <b>Visualize</b>.<br><br>
+
+                        4. Watch comparisons and swaps happen
+                        automatically.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA STRUCTURES -->
+
+        <section class="section-heading">
+
+            <div class="tag">
+                DATA STRUCTURES
+            </div>
+
+            <h2>
+                Interactive Data Structures
+            </h2>
+
+            <p>
+                Experiment with Stack, Queue and Linked List.
+            </p>
+
+        </section>
+
+
+        <section class="data-grid">
+
+
+            <!-- STACK -->
+
+            <div class="card data-card">
+
+                <h2>📚 Stack</h2>
+
+                <p class="data-subtitle">
+                    LIFO — Last In, First Out
+                </p>
+
+
+                <div
+                    class="structure-area"
+                    id="stackArea"
+                ></div>
+
+
+                <div class="data-controls">
+
+                    <input
+                        id="stackInput"
+                        placeholder="Enter value"
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="pushButton"
+                    >
+                        Push
+                    </button>
+
+                    <button id="popButton">
+                        Pop
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUEUE -->
+
+            <div class="card data-card">
+
+                <h2>🚶 Queue</h2>
+
+                <p class="data-subtitle">
+                    FIFO — First In, First Out
+                </p>
+
+
+                <div
+                    class="structure-area queue-area"
+                    id="queueArea"
+                ></div>
+
+
+                <div class="data-controls">
+
+                    <input
+                        id="queueInput"
+                        placeholder="Enter value"
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="enqueueButton"
+                    >
+                        Enqueue
+                    </button>
+
+                    <button id="dequeueButton">
+                        Dequeue
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LINKED LIST -->
+
+            <div class="card data-card">
+
+                <h2>🔗 Linked List</h2>
+
+                <p class="data-subtitle">
+                    Node → Node → Node
+                </p>
+
+
+                <div
+                    class="structure-area"
+                    id="linkedListArea"
+                ></div>
+
+
+                <div class="data-controls">
+
+                    <input
+                        id="linkedListInput"
+                        placeholder="Enter value"
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="addNodeButton"
+                    >
+                        Add
+                    </button>
+
+                    <button id="removeNodeButton">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            DSA Visualizer • Interactive DSA Learning
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
